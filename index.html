@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunea Glam - Medidor de Anel</title>
+  <style>
+    :root {
+      --bege: #FAF9F6;
+      --dourado: #B08D2D;
+      --dourado-escuro: #8C6F1E;
+      --preto: #222;
+    }
+
+    body {
+      background-color: var(--bege);
+      color: var(--preto);
+      font-family: 'Times New Roman', serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header { padding: 40px 20px; }
+    .logo-text { font-size: 2.5rem; font-weight: bold; color: var(--dourado); letter-spacing: 2px; }
+    .subtitle { font-size: 1rem; color: var(--preto); margin-top: 5px; }
+
+    .container { padding: 20px; max-width: 800px; margin: 0 auto; }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--dourado);
+      color: var(--bege);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 18px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    .btn:hover { background-color: var(--dourado-escuro); color: #fff; }
+
+    .measurer-area-ring {
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .measurer-ring {
+      border: 2px solid var(--dourado);
+      border-radius: 50%;
+      width: 100px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: var(--dourado);
+    }
+
+    .medidor-seuanel-result { margin-top: 10px; font-weight: bold; color: var(--dourado); }
+
+    footer { margin-top: 50px; padding: 20px; background: var(--bege); color: var(--preto); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo-text">LUNEA GLAM</h1>
+    <p class="subtitle">Descubra o tamanho perfeito do seu anel</p>
+  </header>
+
+  <main class="container">
+    <h2>Medidor de Anel</h2>
+    <p>Coloque o anel sobre o círculo e ajuste até coincidir.</p>
+
+    <!-- Área do anel -->
+    <div class="measurer-area-ring">
+      <div class="measurer-ring" id="ring">12</div>
+    </div>
+    <div class="medidor-seuanel-result" id="result">12 mm</div>
+
+    <!-- Botões -->
+    <button class="btn" onclick="ajustar(-1)">-</button>
+    <button class="btn" onclick="ajustar(1)">+</button>
+  </main>
+
+  <footer><p>© 2025 Lunea Glam - Semi Joias</p></footer>
+
+  <script>
+    let tamanho = 100; // largura inicial em px
+    let mm = 12; // tamanho inicial em mm aproximado
+
+    function atualizar() {
+      const ring = document.getElementById("ring");
+      const result = document.getElementById("result");
+
+      ring.style.width = tamanho + "px";
+      ring.style.height = tamanho + "px";
+      ring.textContent = mm.toFixed(1);
+      result.textContent = mm.toFixed(1) + " mm";
+    }
+
+    function ajustar(valor) {
+      tamanho += valor * 3; // aumenta/diminui o círculo em pixels
+      mm += valor * 0.2; // incrementa em mm aproximado
+      if (tamanho < 20) { tamanho = 20; mm = 2; } // limite mínimo
+      atualizar();
+    }
+
+    // Inicializa
+    atualizar();
+  </script>
+</body>
+</html>
